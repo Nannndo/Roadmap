@@ -1,0 +1,761 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roadmap Completo — Analista de Dados Jr</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f7f4ef;
+    --surface: #ffffff;
+    --border: #e2ddd6;
+    --ink: #1a1612;
+    --muted: #8a837a;
+    --accent:  #d4380d;
+    --accent2: #1d6fa4;
+    --accent3: #5a7a2e;
+    --accent4: #7c3aed;
+    --accent5: #b45309;
+    --accent6: #0f766e;
+    --accent-soft: #fce8e2;
+    --font-h: 'Syne', sans-serif;
+    --font-m: 'DM Mono', monospace;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  body { background:var(--bg); color:var(--ink); font-family:var(--font-m); font-size:13px; line-height:1.6; }
+  .page { max-width:860px; margin:0 auto; padding:56px 28px 100px; }
+
+  /* ── HEADER ── */
+  .header { border-bottom:2px solid var(--ink); padding-bottom:28px; margin-bottom:40px; }
+  .eyebrow { font-size:10px; letter-spacing:3px; text-transform:uppercase; color:var(--accent); margin-bottom:12px; display:flex; align-items:center; gap:8px; }
+  .eyebrow::after { content:''; flex:1; height:1px; background:var(--accent); opacity:.3; max-width:60px; }
+  h1 { font-family:var(--font-h); font-size:clamp(2rem,6vw,3.2rem); font-weight:800; line-height:1.05; letter-spacing:-1.5px; }
+  h1 .cut { color:var(--accent); }
+  .subline { margin-top:14px; font-size:12.5px; color:var(--muted); max-width:600px; line-height:1.75; }
+  .meta-row { display:flex; flex-wrap:wrap; gap:10px; margin-top:20px; }
+  .chip { font-size:10px; letter-spacing:1px; padding:5px 12px; border:1px solid var(--border); border-radius:2px; background:var(--surface); color:var(--muted); }
+  .chip b { color:var(--ink); font-weight:400; }
+
+  /* ── SECTION TITLE ── */
+  .section-title { font-family:var(--font-h); font-size:1.05rem; font-weight:800; letter-spacing:-.5px; margin-bottom:20px; display:flex; align-items:center; gap:10px; }
+  .section-title::after { content:''; flex:1; height:1px; background:var(--border); }
+
+  /* ── VISÃO GERAL DAS HORAS ── */
+  .overview { display:grid; grid-template-columns:repeat(6,1fr); gap:1px; background:var(--border); border:1px solid var(--border); border-radius:10px; overflow:hidden; margin-bottom:44px; }
+  .ov-block { background:var(--surface); padding:18px 14px; display:flex; flex-direction:column; gap:6px; }
+  .ov-block .num { font-family:var(--font-h); font-size:1.8rem; font-weight:800; line-height:1; }
+  .ov-block .skill { font-size:11px; font-weight:400; }
+  .ov-block .detail { font-size:10px; color:var(--muted); line-height:1.4; }
+  .ov-block.c1 .num,.ov-block.c1 .skill { color:var(--accent2); }
+  .ov-block.c2 .num,.ov-block.c2 .skill { color:var(--accent3); }
+  .ov-block.c3 .num,.ov-block.c3 .skill { color:var(--accent4); }
+  .ov-block.c4 .num,.ov-block.c4 .skill { color:var(--accent5); }
+  .ov-block.c5 .num,.ov-block.c5 .skill { color:var(--accent); }
+  .ov-total { grid-column:1/-1; background:var(--ink); padding:14px 18px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; }
+  .ov-total .tot-num { font-family:var(--font-h); font-size:1.4rem; font-weight:800; color:#fce8e2; }
+  .ov-total .tot-label { font-size:11px; color:#a09890; }
+  .ov-total .tot-meta { font-size:11px; color:#a09890; text-align:right; line-height:1.6; }
+
+  /* ── MÓDULOS ── */
+  .modules { display:flex; flex-direction:column; gap:28px; margin-bottom:48px; }
+
+  .module { border:1px solid var(--border); border-radius:10px; overflow:hidden; background:var(--surface); }
+
+  .mod-header { display:grid; grid-template-columns:auto 1fr auto; align-items:center; gap:16px; padding:18px 22px; border-bottom:1px solid var(--border); }
+  .mod-icon { width:40px; height:40px; border-radius:8px; display:flex; align-items:center; justify-content:center; font-size:18px; flex-shrink:0; }
+  .mod-icon.sql  { background:rgba(29,111,164,.1); }
+  .mod-icon.pbi  { background:rgba(90,122,46,.1); }
+  .mod-icon.py   { background:rgba(124,58,237,.1); }
+  .mod-icon.git  { background:rgba(55,65,81,.1); }
+  .mod-icon.port { background:rgba(212,56,13,.1); }
+  .mod-icon.xls  { background:rgba(15,118,110,.1); }
+
+  .mod-title { font-family:var(--font-h); font-size:1rem; font-weight:800; }
+  .mod-title.sql  { color:var(--accent2); }
+  .mod-title.pbi  { color:var(--accent3); }
+  .mod-title.py   { color:var(--accent4); }
+  .mod-title.git  { color:#374151; }
+  .mod-title.port { color:var(--accent); }
+  .mod-title.xls  { color:var(--accent6); }
+
+  .mod-sub { font-size:11px; color:var(--muted); margin-top:2px; }
+
+  .mod-hours { text-align:right; }
+  .mod-hours .mh { font-family:var(--font-h); font-size:1.5rem; font-weight:800; line-height:1; }
+  .mod-hours .mhl { font-size:10px; color:var(--muted); letter-spacing:.5px; }
+  .mod-hours.sql .mh  { color:var(--accent2); }
+  .mod-hours.pbi .mh  { color:var(--accent3); }
+  .mod-hours.py .mh   { color:var(--accent4); }
+  .mod-hours.git .mh  { color:#374151; }
+  .mod-hours.port .mh { color:var(--accent); }
+  .mod-hours.xls .mh  { color:var(--accent6); }
+
+  .mod-body { padding:20px 22px; }
+
+  /* semanas dentro do módulo */
+  .mod-weeks { display:flex; flex-direction:column; gap:12px; }
+
+  .mod-week { display:grid; grid-template-columns:56px 1fr; gap:0; border:1px solid var(--border); border-radius:6px; overflow:hidden; }
+
+  .mw-label { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:12px 6px; text-align:center; gap:2px; }
+  .mw-label .wn { font-family:var(--font-h); font-size:1rem; font-weight:800; line-height:1; }
+  .mw-label .wl { font-size:8px; letter-spacing:1.5px; text-transform:uppercase; opacity:.6; }
+  .mw-label .wh { font-size:9px; margin-top:4px; opacity:.7; }
+
+  .mw-label.sql  { background:var(--accent2); color:#fff; }
+  .mw-label.pbi  { background:var(--accent3); color:#fff; }
+  .mw-label.py   { background:var(--accent4); color:#fff; }
+  .mw-label.git  { background:#374151;        color:#fff; }
+  .mw-label.port { background:var(--accent);  color:#fff; }
+  .mw-label.xls  { background:var(--accent6); color:#fff; }
+
+  .mw-content { padding:12px 16px; background:var(--surface); }
+  .mw-focus { font-family:var(--font-h); font-size:.78rem; font-weight:700; margin-bottom:8px; }
+  .mw-tasks { display:flex; flex-direction:column; gap:5px; }
+  .mw-task { display:flex; gap:7px; font-size:11.5px; color:#4a4540; line-height:1.5; }
+  .mw-task::before { content:'→'; color:var(--muted); flex-shrink:0; font-size:10px; margin-top:1px; }
+  .mw-task b { color:var(--ink); font-weight:400; }
+  .mw-deliverable { margin-top:10px; padding:7px 11px; background:var(--bg); border-radius:4px; font-size:10.5px; color:var(--muted); display:flex; gap:6px; }
+  .mw-deliverable span { color:var(--ink); }
+
+  /* barra de progresso das horas */
+  .mod-progress { display:flex; align-items:center; gap:12px; margin-top:16px; padding-top:14px; border-top:1px solid var(--border); }
+  .prog-bar { flex:1; height:4px; background:var(--border); border-radius:2px; overflow:hidden; }
+  .prog-fill { height:100%; border-radius:2px; }
+  .prog-fill.sql  { background:var(--accent2); }
+  .prog-fill.pbi  { background:var(--accent3); }
+  .prog-fill.py   { background:var(--accent4); }
+  .prog-fill.git  { background:#374151; }
+  .prog-fill.port { background:var(--accent); }
+  .prog-fill.xls  { background:var(--accent6); }
+  .prog-label { font-size:10px; color:var(--muted); white-space:nowrap; }
+
+  /* ── PORTFÓLIO ── */
+  .mvp { background:var(--ink); color:var(--bg); border-radius:10px; padding:28px 30px; margin-bottom:40px; }
+  .mvp h3 { font-family:var(--font-h); font-size:1rem; font-weight:800; margin-bottom:4px; color:#fce8e2; }
+  .mvp .sub { font-size:11.5px; color:#a09890; margin-bottom:20px; }
+  .projects { display:flex; flex-direction:column; gap:12px; }
+  .project { background:rgba(255,255,255,.05); border:1px solid rgba(255,255,255,.08); border-radius:6px; padding:14px 18px; }
+  .proj-title { font-family:var(--font-h); font-size:.82rem; font-weight:700; margin-bottom:5px; display:flex; align-items:center; gap:8px; }
+  .proj-n { width:20px; height:20px; background:var(--accent); border-radius:3px; display:flex; align-items:center; justify-content:center; font-size:10px; flex-shrink:0; }
+  .proj-desc { font-size:11.5px; color:#a09890; line-height:1.6; }
+  .proj-skills { margin-top:8px; display:flex; gap:6px; flex-wrap:wrap; }
+  .skill-tag { font-size:9.5px; padding:2px 8px; border-radius:2px; background:rgba(255,255,255,.07); color:#c0b8b0; }
+
+  /* ── CERTIFICAÇÕES ── */
+  .certs { display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-bottom:40px; }
+  .cert-card { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:18px 20px; }
+  .ctag { font-size:9px; letter-spacing:2px; text-transform:uppercase; margin-bottom:8px; }
+  .cert-card.now .ctag { color:var(--accent); }
+  .cert-card.next .ctag { color:var(--muted); }
+  .cert-card h4 { font-family:var(--font-h); font-size:.85rem; font-weight:700; margin-bottom:6px; }
+  .cert-card p { font-size:11.5px; color:var(--muted); line-height:1.6; }
+
+  /* ── ENTREVISTA ── */
+  .interview { background:rgba(29,111,164,.05); border:1px solid rgba(29,111,164,.2); border-radius:8px; padding:22px 26px; margin-bottom:40px; }
+  .interview h3 { font-family:var(--font-h); font-size:.9rem; font-weight:700; color:var(--accent2); margin-bottom:12px; }
+  .int-item { display:flex; gap:10px; font-size:12px; color:#4a4540; line-height:1.5; margin-bottom:8px; }
+  .int-item::before { content:'▸'; color:var(--accent2); flex-shrink:0; }
+
+  /* ── CORTES ── */
+  .cuts { background:var(--surface); border:1px solid var(--border); border-radius:8px; padding:22px 26px; margin-bottom:40px; }
+  .cuts h3 { font-family:var(--font-h); font-size:.85rem; font-weight:700; margin-bottom:14px; color:var(--muted); }
+  .cut-item { display:flex; align-items:flex-start; gap:12px; font-size:12px; color:#6b6560; line-height:1.55; padding-bottom:10px; border-bottom:1px solid var(--border); margin-bottom:10px; }
+  .cut-item:last-child { border-bottom:none; padding-bottom:0; margin-bottom:0; }
+  .cut-badge { flex-shrink:0; font-size:9px; letter-spacing:1px; text-transform:uppercase; padding:3px 8px; border-radius:2px; }
+  .keep  { background:#e6f4ea; color:#2d6a38; }
+  .skip  { background:#fce8e2; color:#8b2500; }
+  .later { background:#fff3cd; color:#7a5200; }
+
+  /* ── FOOTER ── */
+  .footer-note { border-top:1px solid var(--border); padding-top:24px; margin-top:50px; display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px; font-size:11px; color:var(--muted); }
+  .footer-note strong { color:var(--ink); font-weight:400; }
+
+  @media (max-width:600px) {
+    .overview { grid-template-columns:repeat(2,1fr); }
+    .certs { grid-template-columns:1fr; }
+    .mod-header { grid-template-columns:auto 1fr; }
+    .mod-hours { display:none; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="eyebrow">Roadmap completo · mercado real 2025</div>
+    <h1>Suporte →<br><span class="cut">Analista de Dados Jr</span></h1>
+    <p class="subline">
+      Carga horária dimensionada pelo que cada skill realmente exige para competir em vagas júnior no Brasil — sem cortar atalhos, sem tempo perdido.
+    </p>
+    <div class="meta-row">
+      <div class="chip">Início: <b>Maio</b></div>
+      <div class="chip">Meta de candidatura: <b>Julho</b></div>
+      <div class="chip">Carga semanal: <b>~5h</b></div>
+      <div class="chip">Trilha: <b>Analista de Dados Jr</b></div>
+    </div>
+  </div>
+
+  <!-- VISÃO GERAL -->
+  <div class="section-title">Carga horária por skill</div>
+  <div class="overview">
+    <div class="ov-block c1">
+      <div class="num">30h</div>
+      <div class="skill">SQL</div>
+      <div class="detail">Skill #1 do mercado. Exige tempo real para fixar JOINs, CTEs e Window Functions.</div>
+    </div>
+    <div class="ov-block c2">
+      <div class="num">25h</div>
+      <div class="skill">Power BI</div>
+      <div class="detail">2º mais pedido. DAX, Power Query e 2 dashboards completos com storytelling.</div>
+    </div>
+    <div class="ov-block c3">
+      <div class="num">20h</div>
+      <div class="skill">Python</div>
+      <div class="detail">Diferencial forte. Pandas, EDA, limpeza de dados e automação simples.</div>
+    </div>
+    <div class="ov-block c4">
+      <div class="num">8h</div>
+      <div class="skill">Git & GitHub</div>
+      <div class="detail">Versionamento, READMEs profissionais e repositório organizado.</div>
+    </div>
+    <div class="ov-block c5">
+      <div class="num">7h</div>
+      <div class="skill">Portfólio & Vagas</div>
+      <div class="detail">Organização final, LinkedIn, currículo e candidaturas estratégicas.</div>
+    </div>
+    <div class="ov-block" style="--col:#0f766e">
+      <div class="num" style="color:#0f766e">15h</div>
+      <div class="skill" style="color:#0f766e">Excel</div>
+      <div class="detail">PROCV, tabelas dinâmicas, fórmulas avançadas e dashboard em Excel.</div>
+    </div>
+    <div class="ov-total">
+      <div>
+        <div class="tot-num">105 horas</div>
+        <div class="tot-label">carga total recomendada</div>
+      </div>
+      <div class="tot-meta">
+        A 5h/semana → <strong style="color:#fce8e2">~21 semanas</strong><br>
+        A 8h/semana → <strong style="color:#fce8e2">~13 semanas</strong><br>
+        A 10h/semana → <strong style="color:#fce8e2">~10 semanas</strong>
+      </div>
+    </div>
+  </div>
+
+  <!-- MÓDULOS -->
+  <div class="section-title">Cronograma detalhado por módulo</div>
+  <div class="modules">
+
+    <!-- SQL -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon sql">🗄</div>
+        <div>
+          <div class="mod-title sql">SQL — 30 horas</div>
+          <div class="mod-sub">Skill obrigatória · presente em praticamente 100% das vagas Jr</div>
+        </div>
+        <div class="mod-hours sql"><div class="mh">30h</div><div class="mhl">6 semanas · 5h/sem</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S1</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Revisão rápida + JOINs avançados</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Revisão em 1h: SELECT, WHERE, GROUP BY, HAVING — você já viu, vá rápido</div>
+                <div class="mw-task"><b>Foco real:</b> INNER JOIN, LEFT JOIN, RIGHT JOIN e FULL OUTER com múltiplas tabelas</div>
+                <div class="mw-task">Pratique cruzar 3+ tabelas em uma única query — isso aparece em todo processo seletivo</div>
+                <div class="mw-task">Ferramenta: HackerRank SQL (nível médio) — 30min/dia consistente</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>15 exercícios de JOIN resolvidos sem gabarito</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S2</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">CASE WHEN, Subqueries e CTEs</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>CASE WHEN:</b> criar categorias, faixas de valor, flags — muito cobrado em entrevistas técnicas</div>
+                <div class="mw-task"><b>Subqueries:</b> SELECT dentro de SELECT, subquery no WHERE e no FROM</div>
+                <div class="mw-task"><b>CTE (WITH):</b> substitui subqueries aninhadas, deixa o código legível — padrão em empresas</div>
+                <div class="mw-task">Compare: resolva o mesmo problema com subquery e depois com CTE</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>5 queries com CTE publicadas no GitHub com README explicando o raciocínio</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S3</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Window Functions — diferencial real</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>ROW_NUMBER e RANK:</b> ranking de clientes, produtos, agentes por métrica</div>
+                <div class="mw-task"><b>LAG e LEAD:</b> comparar valor atual com período anterior — análise de tendência</div>
+                <div class="mw-task"><b>SUM/AVG OVER PARTITION BY:</b> acumulado e média por grupo sem GROUP BY</div>
+                <div class="mw-task">Exercite no contexto de suporte: ranking de agentes por tickets resolvidos, variação diária de volume</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>3 queries com Window Functions usando dados de suporte simulados</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S4</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Projeto SQL — 5 perguntas de negócio reais</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Escolha um dataset do Kaggle (vendas, RH, e-commerce ou logística)</div>
+                <div class="mw-task">Defina 5 perguntas de negócio: volume, ranking, tendência, comparação, churn/SLA</div>
+                <div class="mw-task">Use JOINs, CASE WHEN, CTE e pelo menos 1 Window Function no projeto</div>
+                <div class="mw-task">README com: contexto do negócio → pergunta → query → conclusão prática</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Projeto SQL completo no GitHub — pronto para mostrar em entrevista</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S5</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Otimização e preparação para entrevistas técnicas</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Entenda índices e por que algumas queries são lentas — conceito básico é cobrado</div>
+                <div class="mw-task">Pratique explicar queries em voz alta: recrutadores pedem "me explica o que essa query faz"</div>
+                <div class="mw-task">Faça 10 desafios cronometrados no HackerRank (simule a pressão do teste técnico)</div>
+                <div class="mw-task">Revise as perguntas clássicas: diferença JOIN vs LEFT JOIN, o que é NULL, GROUP BY vs PARTITION BY</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Conseguir resolver qualquer query de nível médio em até 10 minutos</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label sql"><div class="wn">S6</div><div class="wl">SQL</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Projeto SQL de suporte — seu diferencial único</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Crie ou simule um banco de dados de suporte: tabelas de tickets, agentes, clientes, categorias</div>
+                <div class="mw-task">Responda: SLA cumprido por categoria, agente com maior resolução, volume por canal/período</div>
+                <div class="mw-task">Este projeto conecta seu passado de suporte com a nova carreira — use nas entrevistas</div>
+                <div class="mw-task">Documente no README como esse tipo de análise impactaria decisões do time de suporte</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>2 projetos SQL no GitHub — um genérico e um com contexto de suporte</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill sql" style="width:33%"></div></div>
+          <div class="prog-label">33% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- GIT -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon git">🔧</div>
+        <div>
+          <div class="mod-title git">Git & GitHub — 8 horas</div>
+          <div class="mod-sub">Diferencial forte · recrutadores filtram candidatos sem repositório organizado</div>
+        </div>
+        <div class="mod-hours git"><div class="mh">8h</div><div class="mhl">paralelo ao SQL · S1–S3</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label git"><div class="wn">G1</div><div class="wl">Git</div><div class="wh">4h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Git básico + primeiro repositório</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>Comandos essenciais:</b> git init, add, commit, push, pull, clone</div>
+                <div class="mw-task">Instale o GitHub Desktop se preferir visual — resultado é o mesmo, use o que for mais rápido</div>
+                <div class="mw-task">Crie sua conta no GitHub e suba as queries SQL da semana 1</div>
+                <div class="mw-task"><b>README profissional:</b> título, descrição, tecnologias usadas, como rodar — use template no GitHub</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Perfil GitHub criado com primeiro repositório SQL público e README completo</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label git"><div class="wn">G2</div><div class="wl">Git</div><div class="wh">4h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Organização de portfólio no GitHub</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Estruture cada projeto em pasta própria: /sql-analise-suporte, /dashboard-powerbi, /eda-python</div>
+                <div class="mw-task">Adicione um README geral no perfil (arquivo README.md na raiz do perfil) — apresenta quem você é</div>
+                <div class="mw-task">Aprenda branches básico: main para versão final, develop para rascunhos</div>
+                <div class="mw-task">Verifique: os repositórios aparecem bonitos no mobile? Recrutadores veem pelo celular</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Perfil GitHub com README pessoal e pelo menos 2 repositórios organizados</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill git" style="width:9%"></div></div>
+          <div class="prog-label">9% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- POWER BI -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon pbi">📊</div>
+        <div>
+          <div class="mod-title pbi">Power BI — 25 horas</div>
+          <div class="mod-sub">2º requisito mais pedido · SQL + Power BI = suficiente para entrevistas Jr</div>
+        </div>
+        <div class="mod-hours pbi"><div class="mh">25h</div><div class="mhl">5 semanas · 5h/sem</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label pbi"><div class="wn">P1</div><div class="wl">PBI</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Fundamentos + Power Query</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Baixe o Power BI Desktop (gratuito) — use Microsoft Learn: trilha Power BI é excelente e gratuita</div>
+                <div class="mw-task"><b>Power Query:</b> importar CSV/Excel, remover nulos, renomear colunas, mesclar tabelas, tipos de dados</div>
+                <div class="mw-task">Conecte ao mesmo dataset que usou no SQL — continuidade acelera o aprendizado</div>
+                <div class="mw-task">Entenda o modelo de dados: tabela fato vs tabela dimensão, relacionamentos</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Dados limpos carregados no Power BI com modelo de dados configurado</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label pbi"><div class="wn">P2</div><div class="wl">PBI</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">DAX — medidas essenciais</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>Medidas básicas:</b> SUM, COUNT, COUNTROWS, AVERAGE, DIVIDE — base de todo dashboard</div>
+                <div class="mw-task"><b>CALCULATE:</b> a função mais importante do DAX — filtra contexto de cálculo</div>
+                <div class="mw-task"><b>Time Intelligence:</b> TOTALYTD, SAMEPERIODLASTYEAR — comparação com período anterior</div>
+                <div class="mw-task">Referência rápida: canal Karine Lago no YouTube — aulas diretas, 10–15min cada</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>6+ medidas DAX criadas e funcionando no modelo de dados</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label pbi"><div class="wn">P3</div><div class="wl">PBI</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Dashboard de Suporte — seu projeto âncora</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Use dados reais anonimizados ou simule: tickets, SLA, CSAT, tempo médio, volume por canal</div>
+                <div class="mw-task">Crie: cards de KPI, gráfico de tendência por mês, ranking de categorias, slicer por período</div>
+                <div class="mw-task">Design: paleta com no máximo 3 cores, títulos descritivos, hierarquia visual clara</div>
+                <div class="mw-task">Este é seu projeto mais poderoso — nenhum candidato vai ter contexto real de suporte com dados</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Dashboard de suporte exportado como PDF + publicado no Power BI Service (conta gratuita)</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label pbi"><div class="wn">P4</div><div class="wl">PBI</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Segundo dashboard — dataset público</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Baixe um dataset diferente do Kaggle: vendas, RH, logística ou financeiro</div>
+                <div class="mw-task">Aplique modelagem estrela: tabela fato + dimensões de tempo, produto, região</div>
+                <div class="mw-task">Cada visual deve responder UMA pergunta de negócio — sem gráficos decorativos</div>
+                <div class="mw-task">Adicione tooltip personalizado e drillthrough em pelo menos um visual</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>2 dashboards completos no portfólio — prontos para mostrar em qualquer entrevista</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label pbi"><div class="wn">P5</div><div class="wl">PBI</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Preparação para teste técnico de Power BI</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Algumas empresas enviam um dataset e pedem para criar um dashboard em 2–3h — simule isso</div>
+                <div class="mw-task">Treine apresentar seu dashboard: "o problema era X, os dados mostraram Y, a ação seria Z"</div>
+                <div class="mw-task">Revise: diferença entre medida e coluna calculada, o que é contexto de linha vs contexto de filtro</div>
+                <div class="mw-task">Estude DP-900 (Microsoft Learn) — gratuito, cobre fundamentos de dados em nuvem e complementa o PBI</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Conseguir criar um dashboard funcional do zero em menos de 2 horas</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill pbi" style="width:28%"></div></div>
+          <div class="prog-label">28% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PYTHON -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon py">🐍</div>
+        <div>
+          <div class="mod-title py">Python — 20 horas</div>
+          <div class="mod-sub">Diferencial forte · pandas, EDA e automação simples são o foco para Jr</div>
+        </div>
+        <div class="mod-hours py"><div class="mh">20h</div><div class="mhl">4 semanas · 5h/sem</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label py"><div class="wn">Y1</div><div class="wl">Py</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Revisão de lógica + pandas essencial</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Use Google Colab — sem instalação, funciona no navegador, já salva no Drive</div>
+                <div class="mw-task">Revisão rápida (1h): variáveis, listas, loops, funções — você já viu, não precisa aprofundar</div>
+                <div class="mw-task"><b>Pandas core:</b> read_csv(), head(), info(), describe(), shape, dtypes</div>
+                <div class="mw-task">Carregue o mesmo dataset do Power BI — você já conhece os dados, aprende pandas mais rápido</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Notebook Colab carregando e descrevendo o dataset com comentários explicando cada etapa</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label py"><div class="wn">Y2</div><div class="wl">Py</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Limpeza e transformação de dados</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>Nulos:</b> isnull(), fillna(), dropna() — saber lidar com dados sujos é obrigatório</div>
+                <div class="mw-task"><b>Transformações:</b> rename(), drop(), astype(), str.lower(), str.strip()</div>
+                <div class="mw-task"><b>Filtros e agrupamentos:</b> loc[], query(), groupby().agg() — equivalente do SQL no Python</div>
+                <div class="mw-task">Simule um cenário real: receba um CSV "bagunçado" e entregue limpo e documentado</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Notebook de limpeza de dados publicado no GitHub — mostra cuidado com qualidade de dado</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label py"><div class="wn">Y3</div><div class="wl">Py</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Visualização com matplotlib e seaborn</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>Gráficos essenciais:</b> barplot, lineplot, histograma, boxplot, heatmap de correlação</div>
+                <div class="mw-task">Cada gráfico deve ter título, rótulos nos eixos e conclusão em markdown no notebook</div>
+                <div class="mw-task">Não precisa ser bonito — precisa ser interpretável e bem comentado</div>
+                <div class="mw-task">Dica: seaborn.set_theme() deixa os gráficos apresentáveis com uma linha só</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>5 visualizações diferentes com conclusão de negócio em cada uma</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label py"><div class="wn">Y4</div><div class="wl">Py</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Projeto EDA completo — portfólio Python</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Análise exploratória completa: carregamento → limpeza → estatísticas → visualizações → conclusões</div>
+                <div class="mw-task">Use dataset diferente dos outros projetos — mostra versatilidade</div>
+                <div class="mw-task">Estrutura do notebook: introdução, perguntas de negócio, análise, conclusão — como um relatório</div>
+                <div class="mw-task">Publique no GitHub com link do Colab no README para o recrutador abrir direto</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Notebook EDA completo publicado — 3º projeto do portfólio finalizado</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill py" style="width:22%"></div></div>
+          <div class="prog-label">22% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- EXCEL -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon xls">📗</div>
+        <div>
+          <div class="mod-title xls">Excel — 15 horas</div>
+          <div class="mod-sub">Base obrigatória · muito valorizado em financeiro, operações e logística</div>
+        </div>
+        <div class="mod-hours xls"><div class="mh">15h</div><div class="mhl">3 semanas · 5h/sem</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label xls"><div class="wn">E1</div><div class="wl">XLS</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Fórmulas essenciais para análise de dados</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>PROCV / XLOOKUP:</b> cruzar tabelas por chave — equivalente visual do JOIN do SQL</div>
+                <div class="mw-task"><b>SE / SES / SOMASE / CONT.SE:</b> lógica condicional — muito cobrado em testes práticos</div>
+                <div class="mw-task"><b>ÍNDICE + CORRESP:</b> alternativa mais flexível ao PROCV — diferencial em entrevistas</div>
+                <div class="mw-task">Pratique com dados reais: copie uma planilha do seu trabalho de suporte e aplique as fórmulas</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Planilha com as 5 fórmulas aplicadas em um dataset real ou simulado</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label xls"><div class="wn">E2</div><div class="wl">XLS</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Tabela Dinâmica + limpeza de dados</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>Tabela Dinâmica:</b> agrupar, filtrar, calcular e cruzar dados sem escrever fórmula — base do Excel analítico</div>
+                <div class="mw-task">Adicione segmentações de dados (slicers) para filtros visuais — mesmo conceito do Power BI</div>
+                <div class="mw-task"><b>Limpeza de dados:</b> remover duplicatas, texto para colunas, localizar e substituir, formatar como tabela</div>
+                <div class="mw-task">Conecte com SQL: "no SQL eu faria GROUP BY, aqui faço com Tabela Dinâmica" — explique isso em entrevista</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Análise completa com Tabela Dinâmica + slicers publicada no GitHub como print ou PDF</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label xls"><div class="wn">E3</div><div class="wl">XLS</div><div class="wh">5h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Dashboard em Excel — projeto de portfólio</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Crie um dashboard de 1 página com: KPIs no topo, gráfico de tendência, ranking e filtros via slicer</div>
+                <div class="mw-task">Use dados de suporte (tickets, SLA, volume) — mantém consistência com os outros projetos</div>
+                <div class="mw-task">Dica: desative as linhas de grade, use caixas de texto para títulos e alinhe os elementos com cuidado</div>
+                <div class="mw-task">Referência: canal Hashtag Treinamentos no YouTube — tutoriais de dashboard em Excel direto ao ponto</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Dashboard Excel exportado como PDF e adicionado ao portfólio no GitHub</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill xls" style="width:14%"></div></div>
+          <div class="prog-label">14% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- PORTFÓLIO & VAGAS -->
+    <div class="module">
+      <div class="mod-header">
+        <div class="mod-icon port">🚀</div>
+        <div>
+          <div class="mod-title port">Portfólio & Candidaturas — 7 horas</div>
+          <div class="mod-sub">Não espere estar "pronto" · com SQL + 2 projetos já vale aplicar</div>
+        </div>
+        <div class="mod-hours port"><div class="mh">7h</div><div class="mhl">semana final</div></div>
+      </div>
+      <div class="mod-body">
+        <div class="mod-weeks">
+
+          <div class="mod-week">
+            <div class="mw-label port"><div class="wn">F1</div><div class="wl">Port</div><div class="wh">3h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">LinkedIn + currículo revisados</div>
+              <div class="mw-tasks">
+                <div class="mw-task"><b>LinkedIn:</b> título "Analista de Dados | SQL · Power BI · Python", projetos na seção "Em destaque"</div>
+                <div class="mw-task"><b>Currículo:</b> seção "Projetos" antes da experiência com ferramentas e resultado de cada um</div>
+                <div class="mw-task">Mencione sua experiência de suporte como contexto analítico — não como limitação</div>
+                <div class="mw-task">Adicione o link do GitHub em todas as plataformas — é seu portfólio visual</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>Perfil LinkedIn + currículo PDF prontos para envio</span></div>
+            </div>
+          </div>
+
+          <div class="mod-week">
+            <div class="mw-label port"><div class="wn">F2</div><div class="wl">Vagas</div><div class="wh">4h</div></div>
+            <div class="mw-content">
+              <div class="mw-focus">Candidaturas estratégicas + networking</div>
+              <div class="mw-tasks">
+                <div class="mw-task">Foque em: "Analista de Dados Jr", "BI Jr", "Dados Operacionais", "Trainee Dados", "Estágio Dados"</div>
+                <div class="mw-task">Plataformas: LinkedIn (principal), Gupy, 99jobs, Vagas.com — aplique 5–10 por dia</div>
+                <div class="mw-task">Entre no Slack da comunidade Data Hackers — indicação chega antes da vaga abrir</div>
+                <div class="mw-task">Não espere o módulo de Python acabar — com SQL + Power BI + 2 projetos, comece a aplicar já</div>
+              </div>
+              <div class="mw-deliverable">🎯 <span>30+ candidaturas enviadas · perfil ativo no LinkedIn · comunidade Data Hackers</span></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="mod-progress">
+          <div class="prog-bar"><div class="prog-fill port" style="width:8%"></div></div>
+          <div class="prog-label">8% da carga total</div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /modules -->
+
+  <!-- PORTFÓLIO MVP -->
+  <div class="mvp">
+    <h3>3 projetos que compõem o portfólio</h3>
+    <p class="sub">Portfólio pesa mais que certificado — esses 3 cobrem SQL, Power BI e Python com contexto de negócio real.</p>
+    <div class="projects">
+      <div class="project">
+        <div class="proj-title"><div class="proj-n">1</div>Dashboard de Suporte ao Cliente — Power BI</div>
+        <div class="proj-desc">SLA cumprido, volume de tickets, CSAT, tempo médio de resolução, ranking de categorias. Dados reais ou simulados do seu trabalho. Seu maior diferencial — nenhum candidato vai ter isso com contexto real.</div>
+        <div class="proj-skills"><span class="skill-tag">Power BI</span><span class="skill-tag">DAX</span><span class="skill-tag">Power Query</span><span class="skill-tag">KPIs de Suporte</span><span class="skill-tag">Storytelling</span></div>
+      </div>
+      <div class="project">
+        <div class="proj-title"><div class="proj-n">2</div>Análise SQL — 5 perguntas de negócio</div>
+        <div class="proj-desc">Dataset público do Kaggle. Responda 5 perguntas reais de negócio usando JOINs, CASE WHEN, CTEs e Window Functions. README com contexto, queries comentadas e conclusões claras.</div>
+        <div class="proj-skills"><span class="skill-tag">SQL</span><span class="skill-tag">JOINs</span><span class="skill-tag">CTE</span><span class="skill-tag">Window Functions</span><span class="skill-tag">GitHub</span></div>
+      </div>
+      <div class="project">
+        <div class="proj-title"><div class="proj-n">3</div>EDA em Python — Análise Exploratória Completa</div>
+        <div class="proj-desc">Carregamento, limpeza, estatísticas descritivas, 5+ visualizações e conclusões de negócio. Publicado no Google Colab com link direto no README do GitHub.</div>
+        <div class="proj-skills"><span class="skill-tag">Python</span><span class="skill-tag">Pandas</span><span class="skill-tag">Seaborn</span><span class="skill-tag">Google Colab</span><span class="skill-tag">GitHub</span></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CERTIFICAÇÕES -->
+  <div class="section-title">Certificações recomendadas</div>
+  <div class="certs">
+    <div class="cert-card now">
+      <div class="ctag">Faça durante o roadmap</div>
+      <h4>DP-900 — Azure Data Fundamentals</h4>
+      <p>100% gratuito via Microsoft Learn. Cobre cloud, ETL, banco de dados e data warehouse. Ótimo para currículo Jr — prova que você entende o ecossistema além das ferramentas.</p>
+    </div>
+    <div class="cert-card next">
+      <div class="ctag">Após o emprego</div>
+      <h4>PL-300 — Power BI Data Analyst</h4>
+      <p>Certificação oficial Microsoft para Power BI. Muito valorizada no mercado. Faça depois que estiver empregado — o estudo reforça o que você praticou e a empresa pode subsidiar.</p>
+    </div>
+  </div>
+
+  <!-- ENTREVISTA -->
+  <div class="interview">
+    <h3>📋 Preparação para entrevistas técnicas</h3>
+    <div class="int-item">Pratique resolver queries SQL em voz alta — recrutadores técnicos pedem "me explica o que essa query faz"</div>
+    <div class="int-item">Prepare um case de 2 minutos para cada projeto: problema → dado → análise → conclusão → impacto no negócio</div>
+    <div class="int-item">Perguntas clássicas de SQL: diferença JOIN vs LEFT JOIN, o que é NULL, GROUP BY vs PARTITION BY, quando usar CTE</div>
+    <div class="int-item">Conecte o suporte com dados: "Acompanhava SLA, CSAT e volume de tickets diariamente — por isso escolhi esse contexto para o portfólio"</div>
+    <div class="int-item">Soft skills muito pedidas: mencione curiosidade, aprendizado rápido e visão de negócio — você os tem naturalmente de suporte</div>
+    <div class="int-item">Algumas empresas enviam um dataset e pedem um dashboard em 2–3h — treine isso na semana P5 do Power BI</div>
+  </div>
+
+  <!-- CORTES -->
+  <div class="cuts">
+    <h3>O QUE ENTRA, O QUE SAI E O QUE VEM DEPOIS</h3>
+    <div class="cut-item">
+      <span class="cut-badge keep">Faz agora</span>
+      SQL completo (JOINs, CTEs, Window Functions) · Excel intermediário (PROCV, Tabela Dinâmica, dashboard) · Git e GitHub organizados · Power BI com DAX e Power Query · Python pandas para EDA · 3 projetos com contexto de negócio · DP-900 gratuito no Microsoft Learn
+    </div>
+    <div class="cut-item">
+      <span class="cut-badge skip">Corta agora</span>
+      Python avançado (scikit-learn, ML, APIs complexas) · Estatística formal · Looker e Tableau (não são prioridade Jr)
+    </div>
+    <div class="cut-item">
+      <span class="cut-badge later">Depois do emprego</span>
+      Engenharia de dados (dbt, Airflow, Spark) · Cloud profunda (AWS/GCP) · Machine Learning · PL-300 · ETL e Data Warehouse · R · Estatística inferencial
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <div class="footer-note">
+    <div>Roadmap baseado no mercado brasileiro <strong>2025</strong> · carga dimensionada por skill</div>
+    <div>Total: <strong>105 horas</strong> · SQL · Excel · Power BI · Python · Git · Portfólio</div>
+  </div>
+
+</div>
+</body>
+</html>
